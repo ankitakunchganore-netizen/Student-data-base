@@ -1,9 +1,13 @@
 #include"header.h"
 void addnew(sll **ptr)
 {
+	static int roll=1;
 	sll *n=malloc(sizeof(sll));
-	printf("Enter roll no,name and marks\n");
-	scanf("%d %s %f",&n->rollno,n->name,&n->marks);
+
+	n->rollno = roll++;
+	printf("Roll no:%d\n",n->rollno);
+	printf("Enter name and marks\n");
+	scanf("%s %f",n->name,&n->marks);
 	n->next=*ptr;
 	*ptr=n;
 }
